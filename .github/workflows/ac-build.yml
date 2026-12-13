@@ -1,0 +1,19 @@
+name: ac custom build (silent client)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ac-rustdesk-build
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: "ac-1.5.5"
+      publish-update-metadata: false
